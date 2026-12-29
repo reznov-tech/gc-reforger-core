@@ -15,6 +15,106 @@ SCR_ChimeraCharacter {
     }
    }
   }
+  SCR_CharacterInventoryStorageComponent "{520EA1D2DB118DAC}" {
+   components {
+    SCR_SalineStorageComponent "{5C82B07DFE223090}" {
+     InitialStorageSlots {
+      SCR_SalineBagStorageSlot SalineBagSlot {
+       Offset 0.085 -0.15 -0.02
+      }
+      SCR_SalineBagStorageSlot GCSP_SalineLeft {
+       PivotID "LeftArm"
+       Offset -0.085 0.15 -0.02
+       Angles -90 0 0
+       Enabled 0
+       Prefab "{8435F7561C0FBB44}Prefabs/Items/Medicine/SalineBag_01/SalineBag_01_base.et"
+       AllowedItemTypes {
+        "SALINE"
+       }
+       AnimatedMeshRefference "{E6E83E5ED49B9DE5}Assets/Items/Medicine/SalineBag_01/SalineBag_US_01/SalineBag_US_01.xob"
+       m_eHitZoneGroup LEFTARM
+      }
+     }
+    }
+   }
+  }
+  ActionsManagerComponent "{520EA1D2F659CE02}" {
+   ActionContexts {
+    UserActionContext "{6B37F5A09C6D82E4}" {
+     ContextName "GCSP_BagRight"
+     Position PointInfo "{6B37F5A09C6D82E5}" {
+      PivotID "RightArm"
+      Offset 0.085 -0.15 -0.02
+     }
+     Radius 0.15
+     LineOfSightCheck 1
+    }
+    UserActionContext "{6B37F5A09C6D82E6}" {
+     ContextName "GCSP_BagLeft"
+     Position PointInfo "{6B37F5A09C6D82E7}" {
+      PivotID "LeftArm"
+      Offset -0.085 0.15 -0.02
+     }
+     Radius 0.15
+     LineOfSightCheck 1
+    }
+   }
+   additionalActions {
+    SCR_SalineBagUserAction "{5A5CCAE248697020}" {
+     ParentContextList {
+      "RightArm"
+     }
+     m_eHitZoneGroup RIGHTARM
+    }
+    SCR_SalineBagUserAction "{6B37F5A09C6D82E8}" {
+     ParentContextList {
+      "LeftArm"
+     }
+     UIInfo SCR_ActionUIInfo "{6B37F5A09C6D82E9}" {
+      Name "#AR-SalineBagAction"
+      m_sInteractionIcon "{B9199157B90D6216}UI/Textures/InventoryIcons/Medical/Medical-icons.imageset"
+      m_sInteractionGlowIcon "{E4B841462701A4D7}UI/Textures/InventoryIcons/Medical/Medical-icons-glow.imageset"
+      m_sIconName "Saline-bag_UI"
+     }
+     m_eHitZoneGroup LEFTARM
+     m_eConsumableType SALINE
+    }
+    GCSP_PressSalineBagAction "{6B37F5A09C6D82E2}" {
+     ParentContextList {
+      "GCSP_BagRight"
+     }
+     m_eArm RIGHTARM
+     PerformPerFrame 1
+     UIInfo SCR_ActionUIInfo "{6B37F5A09C6D82E3}" {
+      Name "Apply pressure to bag"
+      m_sInteractionIcon "{B9199157B90D6216}UI/Textures/InventoryIcons/Medical/Medical-icons.imageset"
+      m_sInteractionGlowIcon "{E4B841462701A4D7}UI/Textures/InventoryIcons/Medical/Medical-icons-glow.imageset"
+      m_sIconName "Saline-bag_UI"
+     }
+     ActionTitle "Apply pressure to bag"
+     VisibilityRange 2
+     Duration 15
+     "Sort Priority" 10
+    }
+    GCSP_PressSalineBagAction "{6B37F5A09C6D82EA}" {
+     ParentContextList {
+      "GCSP_BagLeft"
+     }
+     m_eArm LEFTARM
+     PerformPerFrame 1
+     UIInfo SCR_ActionUIInfo "{6B37F5A09C6D82EB}" {
+      Name "Apply pressure to bag"
+      m_sInteractionIcon "{B9199157B90D6216}UI/Textures/InventoryIcons/Medical/Medical-icons.imageset"
+      m_sInteractionGlowIcon "{E4B841462701A4D7}UI/Textures/InventoryIcons/Medical/Medical-icons-glow.imageset"
+      m_sIconName "Saline-bag_UI"
+     }
+     ActionTitle "Apply pressure to bag"
+     VisibilityRange 2
+     Duration 15
+     "Sort Priority" 10
+    }
+   }
+  }
  }
  coords 0 0 0
 }

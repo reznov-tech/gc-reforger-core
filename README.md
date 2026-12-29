@@ -9,6 +9,33 @@ CSI and ACE. GC Lobby owns its game-mode phases, role claims and spectator
 bodies. When a customization needs Lobby state, Core reads that state when
 Lobby is present and implements the third-party behavior here.
 
+## GC Saline Bolus
+
+A medic can give saline to either arm and speed up the infusion when a
+casualty needs fluid quickly. Look directly at the attached bag and hold
+**F** on **Apply pressure to bag**. Release F to resume the normal drip.
+The bag keeps its progress, so a medic can stop to give another treatment
+and resume with only the remaining fluid to deliver.
+
+With the tested ACE Medical Dev settings, a fresh bag delivers **750 mL**.
+
+| Method | Flow rate | Time for a full bag |
+| --- | ---: | ---: |
+| Normal drip | 8.33 mL/s | 90 seconds |
+| Continuous pressure | 50 mL/s | 15 seconds |
+
+Pressure delivers saline six times faster while held. For example, four
+seconds of pressure delivers about 200 mL. Six seconds of normal drip adds
+50 mL. The remaining 500 mL takes about ten more seconds of pressure.
+
+The server advances the existing saline treatment and caps delivery at
+one bag. ACE still controls the dose and the patient's blood pressure
+response. Airway, oxygen and chest treatments are unchanged. With ACE
+medical litter enabled, the empty bag drops from the treated arm.
+
+Core uses its existing ACE All in One Dev dependency. Leave standalone
+GC Saline Bolus disabled when running this build to avoid duplicate scripts.
+
 ## Optional GC Suppression integration
 
 With GC Suppression builds that define `GC_SUPPRESSION_ENABLE_API`, Core
