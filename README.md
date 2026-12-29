@@ -19,14 +19,16 @@ and resume with only the remaining fluid to deliver.
 
 With the tested ACE Medical Dev settings, a fresh bag delivers **750 mL**.
 
+Full-bag pressure time increased from **15 to 25 seconds** on both arms.
+
 | Method | Flow rate | Time for a full bag |
 | --- | ---: | ---: |
 | Normal drip | 8.33 mL/s | 90 seconds |
-| Continuous pressure | 50 mL/s | 15 seconds |
+| Continuous pressure | 30 mL/s | 25 seconds |
 
-Pressure delivers saline six times faster while held. For example, four
-seconds of pressure delivers about 200 mL. Six seconds of normal drip adds
-50 mL. The remaining 500 mL takes about ten more seconds of pressure.
+Pressure delivers saline at 3.6 times the normal rate. For example, four
+seconds of pressure delivers about 120 mL. Six seconds of normal drip adds
+50 mL. The remaining 580 mL takes about 19.3 more seconds of pressure.
 
 The server advances the existing saline treatment and caps delivery at
 one bag. ACE still controls the dose and the patient's blood pressure

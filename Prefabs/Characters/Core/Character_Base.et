@@ -93,7 +93,7 @@ SCR_ChimeraCharacter {
      }
      ActionTitle "Apply pressure to bag"
      VisibilityRange 2
-     Duration 15
+     Duration 25
      "Sort Priority" 10
     }
     GCSP_PressSalineBagAction "{6B37F5A09C6D82EA}" {
@@ -110,7 +110,7 @@ SCR_ChimeraCharacter {
      }
      ActionTitle "Apply pressure to bag"
      VisibilityRange 2
-     Duration 15
+     Duration 25
      "Sort Priority" 10
     }
    }
